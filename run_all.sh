@@ -9,7 +9,7 @@ bad=0
 
 check() {   # check <PASS|FAIL> <log name> <file> [options...]
     want=$1; log=logs/$2.log; shift 2
-    "$DEAGLE" "$@" >"$log" 2>&1
+    "$DEAGLE" --64 "$@" >"$log" 2>&1
     if grep -q "VERIFICATION SUCCESSFUL" "$log"; then got=PASS
     elif grep -q "VERIFICATION FAILED" "$log"; then got=FAIL
     else got=ERROR; fi

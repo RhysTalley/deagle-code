@@ -34,8 +34,9 @@ static int model_recv(char *line, const char *command)
         length = PAYLOAD;
     for (i = 0; i < PREFIX; i++)
         line[i] = command[i];
-    for (i = 0; i < length; i++)
-        line[PREFIX + i] = nondet_char();
+    for (i = 0; i < PAYLOAD; i++)
+        if (i < length)
+            line[PREFIX + i] = nondet_char();
     return PREFIX + length;
 }
 
