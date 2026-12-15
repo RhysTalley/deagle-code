@@ -1,0 +1,56 @@
+Deagle version 4.1.0 64-bit x86_64 linux
+which contains:
+CBMC version 5.67.0 (POPL26-exp-8-ga6ad3e6a8-dirty) 64-bit x86_64 linux
+Parsing checks/cowchat_capacity.c
+Converting
+Type-checking cowchat_capacity
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+file <builtin-library-__spawned_thread> line 34 function __spawned_thread: replacing function pointer by 1 possible targets
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Use Deagle's closure solver
+Unwinding successfully
+Start removing dummy accesses: 192 steps before removal
+main::1::a!0@1#3 is dummy and removed
+191 steps after removal
+Runtime Symex: 0.00249652s
+Adding SC constraints
+Shared __CPROVER_threads_exited: 2R/2W
+Shared __CPROVER_next_thread_id: 1R/2W
+Shared target_count: 7R/3W
+Shared source_a_count: 2R/2W
+Shared source_b_count: 2R/2W
+Shared registry_lock: 4R/5W
+Shared main::1::a!0@1: 1R/2W
+size of program expression: 272 steps
+no slicing due to threads
+Generated 4 VCC(s), 4 remaining after simplification
+Runtime Postprocess Equation: 0.000709234s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0030032s
+Set Deagle closure solver's graph
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.000125316s
+Solving with Deagle's Closure Solver
+7610 variables, 22903 clauses
+ClosureSolver finishes with 9 conflicts, 24 decisions, and 43696 propagations. 36 theory propagations and 0 cycles included.
+Attempts to add co clauses: 0. Added co clauses: 0. Total co pairs: 18.
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00253925s
+Runtime decision procedure: 0.008301s
+
+** Results:
+checks/cowchat_capacity.c function main
+[main.assertion.1] line 41 assertion source_a_count + source_b_count == 1: SUCCESS
+[main.assertion.2] line 42 assertion target_count == MAX_CLIENTS: SUCCESS
+
+checks/cowchat_capacity.c function reserve
+[reserve.assertion.1] line 22 assertion target_count <= MAX_CLIENTS: SUCCESS
+
+** 0 of 3 failed (1 iterations)
+VERIFICATION SUCCESSFUL

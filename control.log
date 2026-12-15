@@ -1,0 +1,127 @@
+Deagle version 4.1.0 64-bit x86_64 linux
+which contains:
+CBMC version 5.67.0 (POPL26-exp-8-ga6ad3e6a8-dirty) 64-bit x86_64 linux
+Parsing checks/cowchat_capacity.c
+Converting
+Type-checking cowchat_capacity
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+file <builtin-library-__spawned_thread> line 34 function __spawned_thread: replacing function pointer by 1 possible targets
+Generic Property Instrumentation
+Running with 8 object bits, 56 offset bits (default)
+Starting Bounded Model Checking
+Use Deagle's closure solver
+Unwinding successfully
+Start removing dummy accesses: 194 steps before removal
+main::1::a!0@1#3 is dummy and removed
+193 steps after removal
+Runtime Symex: 0.00266901s
+Adding SC constraints
+Shared __CPROVER_threads_exited: 2R/2W
+Shared __CPROVER_next_thread_id: 1R/2W
+Shared target_count: 8R/3W
+Shared source_a_count: 2R/2W
+Shared source_b_count: 2R/2W
+Shared registry_lock: 4R/5W
+Shared main::1::a!0@1: 1R/2W
+size of program expression: 278 steps
+no slicing due to threads
+Generated 5 VCC(s), 5 remaining after simplification
+Runtime Postprocess Equation: 0.00085497s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00548131s
+Set Deagle closure solver's graph
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.000113979s
+Solving with Deagle's Closure Solver
+7702 variables, 23140 clauses
+ClosureSolver finishes with 12 conflicts, 644 decisions, and 58500 propagations. 36 theory propagations and 0 cycles included.
+Attempts to add co clauses: 0. Added co clauses: 0. Total co pairs: 18.
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00242358s
+Runtime decision procedure: 0.0103628s
+Building error trace
+Running propositional reduction
+Solving with Deagle's Closure Solver
+7702 variables, 22466 clauses
+ClosureSolver finishes with 19 conflicts, 674 decisions, and 86766 propagations. 39 theory propagations and 0 cycles included.
+Attempts to add co clauses: 0. Added co clauses: 0. Total co pairs: 18.
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00107871s
+Runtime decision procedure: 0.00108822s
+
+** Results:
+checks/cowchat_capacity.c function main
+[main.assertion.1] line 41 assertion source_a_count + source_b_count == 1: SUCCESS
+[main.assertion.2] line 42 assertion target_count == MAX_CLIENTS: SUCCESS
+[main.assertion.3] line 45 assertion target_count < MAX_CLIENTS: FAILURE
+
+checks/cowchat_capacity.c function reserve
+[reserve.assertion.1] line 22 assertion target_count <= MAX_CLIENTS: SUCCESS
+
+Trace for main.assertion.3:
+
+State 25 file checks/cowchat_capacity.c function main line 35 thread 0
+----------------------------------------------------
+  a=0ul (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 28 file checks/cowchat_capacity.c function main line 36 thread 0
+----------------------------------------------------
+  thread=&a!0@1 (00000010 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 29 file checks/cowchat_capacity.c function main line 36 thread 0
+----------------------------------------------------
+  attr=((const pthread_attr_t *)NULL) (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 30 file checks/cowchat_capacity.c function main line 36 thread 0
+----------------------------------------------------
+  start_routine=request_a (00000011 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 31 file checks/cowchat_capacity.c function main line 36 thread 0
+----------------------------------------------------
+  arg=NULL (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 54 file checks/cowchat_capacity.c function main line 37 thread 0
+----------------------------------------------------
+  source_count=&source_b_count (00000100 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 57 file checks/cowchat_capacity.c function reserve line 17 thread 0
+----------------------------------------------------
+  mutex=&registry_lock (00000101 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 62 file checks/cowchat_capacity.c function reserve line 19 thread 1
+----------------------------------------------------
+  target_count=4 (00000000 00000100)
+
+State 63 file checks/cowchat_capacity.c function reserve line 20 thread 1
+----------------------------------------------------
+  source_a_count=0 (00000000 00000000)
+
+State 67 file checks/cowchat_capacity.c function reserve line 23 thread 1
+----------------------------------------------------
+  mutex=&registry_lock (00000101 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 81 file checks/cowchat_capacity.c function reserve line 23 thread 0
+----------------------------------------------------
+  mutex=&registry_lock (00000101 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 88 file checks/cowchat_capacity.c function main line 38 thread 0
+----------------------------------------------------
+  thread=1ul (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 89 file checks/cowchat_capacity.c function main line 38 thread 0
+----------------------------------------------------
+  value_ptr=((const void **)NULL) (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+Violated property:
+  file checks/cowchat_capacity.c function main line 45 thread 0
+  assertion target_count < MAX_CLIENTS
+  (signed int)target_count < 4
+
+
+
+** 1 of 4 failed (2 iterations)
+VERIFICATION FAILED
