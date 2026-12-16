@@ -26,6 +26,7 @@ check FAIL conservation_refused  cowchat_conservation.c -DCHECK_REFUSED
 check PASS registry              cowchat_registry.c
 check FAIL registry_original     cowchat_registry.c     -DORIGINAL_CODE
 check FAIL registry_control      cowchat_registry.c     -DCHECK_REACHABILITY
+check FAIL registry_slot_reuse   cowchat_registry.c     -DCHECK_SLOT_REUSE
 check PASS progress              cowchat_progress.c
 check PASS progress_deadlock     cowchat_progress.c     --deadlock
 check FAIL progress_die          cowchat_progress.c     -DDIE_UNDER_LOCK
